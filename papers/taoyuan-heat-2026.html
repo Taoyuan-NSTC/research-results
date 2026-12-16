@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探討氣候變遷下桃園市避難弱勢居民之高溫風險評估</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root { --maroon: #660000; --salmon: #f1917b; --salmon-l: #fdd7ca; --cream: #ffefde; --sage: #649688; --sage-l: #c7e0dc; --green: #0b493b; --brown: #46290a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif; color: #3e2723; line-height: 1.8;
+            background: var(--cream); overflow-x: clip; }
+    .bg-blob { position: fixed; z-index: 0; opacity: .35; pointer-events: none; }
+    .bg-blob.b1 { width: 420px; top: 30%; left: -180px; }
+    .bg-blob.b2 { width: 460px; bottom: -120px; right: -200px; }
+    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: auto; padding: 20px 18px 40px; }
+    .layout { display: grid; grid-template-columns: 210px 1fr; gap: 22px; align-items: start; margin-top: 22px; }
+    /* 左側懸浮分頁框 */
+    .side-nav { position: sticky; top: 16px; background: #fffaf4; border-radius: 22px; padding: 14px 10px; box-shadow: 0 6px 20px rgba(102,0,0,.08); }
+    .side-nav .nav-title { font-size: .8rem; color: #a1887f; padding: 0 10px 6px; letter-spacing: 2px; }
+    .side-nav a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 3px 0; border-radius: 14px; color: #5d4037; text-decoration: none; transition: .2s; }
+    .side-nav a i { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--salmon-l); color: var(--maroon); display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+    .side-nav a b { display: block; font-size: .72rem; color: #a1887f; line-height: 1.1; }
+    .side-nav a span { line-height: 1.35; font-size: .95rem; }
+    .side-nav a:hover { background: #fff1e8; }
+    .side-nav a.on { background: var(--salmon); color: white; font-weight: bold; box-shadow: 0 4px 10px rgba(241,145,123,.4); }
+    .side-nav a.on i { background: white; }
+    .side-nav a.on b { color: #ffe9e2; }
+    .side-nav .nav-pdf { margin-top: 10px; border-top: 2px dashed var(--salmon-l); padding-top: 12px; }
+    .side-nav .nav-pdf a { background: var(--maroon); color: white; justify-content: center; font-weight: bold; }
+    .side-nav .nav-pdf a i { background: transparent; color: white; width: auto; height: auto; }
+    .panel { display: none; }
+    .panel.show { display: block; animation: fade .25s; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 16px; border-top: 2px dashed var(--salmon-l); }
+    .pager button { border: 2px solid var(--salmon); background: white; color: var(--maroon); font-weight: bold; padding: 8px 18px; border-radius: 22px; cursor: pointer; font-family: inherit; font-size: .92rem; }
+    .pager button:hover { background: var(--salmon); color: white; }
+    .pager button[hidden] { visibility: hidden; display: inline-block; }
+
+    /* 頁首：仿海報標題與風景插畫 */
+    .hero { position: relative; background: #fff8ef; border-radius: 34px 26px 38px 24px; padding: 22px 36px 96px; overflow: hidden;
+             box-shadow: 0 10px 30px rgba(102,0,0,.08); }
+    .hero .back { position: relative; z-index: 3; color: var(--maroon); font-weight: bold; text-decoration: none; }
+    .hero .back:hover { text-decoration: underline; }
+    .hero-text { position: relative; z-index: 3; max-width: 760px; }
+    .year { display: inline-block; margin-top: 10px; background: var(--salmon); color: white; font-weight: bold; padding: 2px 14px; border-radius: 14px; font-size: .9rem; }
+    .hero h1 { color: var(--maroon); font-size: 1.7rem; line-height: 1.4; margin: 8px 0 6px; letter-spacing: 1px; }
+    .hero .meta { color: #6d4c41; font-size: .88rem; line-height: 1.65; }
+    .hero .sun { position: absolute; width: 96px; top: 22px; right: 40px; z-index: 1; }
+    .hero .cloud { position: absolute; z-index: 2; opacity: .95; }
+    .hero .c1 { width: 210px; top: 120px; right: -40px; }
+    .hero .c2 { width: 180px; top: 18px; right: 230px; opacity: .8; }
+    .hero .bird { position: absolute; z-index: 2; }
+    .hero .bd1 { width: 34px; top: 40px; right: 250px; }
+    .hero .bd2 { width: 28px; top: 72px; right: 215px; }
+    .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: 1; pointer-events: none; }
+    .scene img { position: absolute; bottom: 0; }
+    .scene .m-green { width: 190px; left: -20px; bottom: -30px; }
+    .scene .m-salmon { width: 200px; right: 54px; bottom: -18px; }
+    .scene .tline { width: 100%; left: 0; bottom: -10px; opacity: .85; }
+    .scene .trees { width: 40px; right: 16px; bottom: -4px; }
+    .scene .trees2 { width: 56px; left: 290px; bottom: -4px; }
+    .notice { position: relative; z-index: 3; margin-top: 12px; background: rgba(255,255,255,.75); border-left: 5px solid var(--salmon);
+               border-radius: 10px; padding: 6px 14px; font-size: .82rem; color: #5d4037; max-width: 760px; line-height: 1.6; }
+
+    /* 區塊 */
+    .panel { background: #fffaf4; border-radius: 26px 30px 24px 34px; padding: 30px 36px; margin-top: 0; box-shadow: 0 6px 20px rgba(102,0,0,.06); }
+    .sec-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .brush { position: relative; display: inline-block; padding: 6px 30px 8px 22px; }
+    .brush-bg { position: absolute; inset: 0; background: var(--salmon); border-radius: 14px 26px 12px 22px / 22px 12px 26px 14px; filter: url(#rough); }
+    .brush-txt { position: relative; color: white; font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+    .brush-txt b { font-size: 1rem; margin-right: 10px; opacity: .85; letter-spacing: 0; }
+    .sec-sub { color: #8d6e63; }
+    h3.sub { color: var(--maroon); font-size: 1.12rem; margin: 28px 0 12px; }
+    .pref { display: inline-block; margin-left: 6px; padding: 0 7px; font-size: .72rem; font-weight: normal; color: #a1887f; border: 1px solid #e6d3c4;
+             border-radius: 9px; line-height: 1.5; vertical-align: middle; white-space: nowrap; background: rgba(255,255,255,.6); }
+    .note { font-size: .85rem; color: #8d6e63; }
+
+    .find-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .find { display: flex; gap: 16px; align-items: flex-start; background: white; border: 2px solid var(--salmon-l); border-radius: 18px; padding: 16px 18px; }
+    .find .num { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--salmon); color: white; font-weight: bold; font-size: 1.15rem;
+                  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px var(--salmon-l); }
+    .find p { margin: 0; }
+
+    .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+    .method { display: flex; gap: 14px; margin-bottom: 14px; }
+    .m-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .method h4 { margin: 0; color: var(--maroon); }
+    .method p { margin: 0; }
+    .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .ind { background: white; border-radius: 16px; overflow: hidden; border: 2px solid var(--salmon-l); }
+    .ind-head { color: white; font-weight: bold; padding: 6px 16px; letter-spacing: 2px; }
+    .c-h .ind-head { background: var(--maroon); } .c-e .ind-head { background: var(--salmon); } .c-v .ind-head { background: var(--sage); }
+    .ind ul { margin: 8px 0 10px; padding-left: 34px; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .stat-grid.two { grid-template-columns: repeat(2, 1fr); }
+    .stat { background: white; border-radius: 18px; padding: 16px 18px; text-align: center; border-top: 6px solid var(--salmon); box-shadow: 0 4px 12px rgba(102,0,0,.05); }
+    .stat-label { color: #6d4c41; font-weight: bold; font-size: .95rem; }
+    .stat-flow { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+    .stat-flow small { display: block; color: #a1887f; font-size: .78rem; }
+    .stat-flow i { color: var(--salmon); }
+    .v-base { font-size: 1.25rem; color: #8d6e63; font-weight: bold; }
+    .v-fut { font-size: 1.9rem; color: var(--maroon); font-weight: bold; line-height: 1.2; }
+    .stat.big { border-top-color: var(--maroon); }
+    .stat.big .stat-label { margin-top: 4px; font-weight: normal; }
+
+    .dim { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin: 30px 0; padding-top: 26px; border-top: 2px dashed var(--salmon-l); }
+    .dim.rev .dim-fig { order: 2; }
+    .dim-title { display: flex; align-items: center; gap: 10px; color: var(--maroon); font-size: 1.3rem; margin: 4px 0 10px; }
+    .d-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--salmon-l); color: var(--maroon); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .dim-text p { margin: 0 0 12px; text-align: justify; }
+    .fig { margin: 0; text-align: center; }
+    .fig img { max-width: 100%; background: white; border-radius: 16px; border: 2px solid var(--salmon-l); padding: 6px; cursor: zoom-in; transition: .25s; }
+    .fig img:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(102,0,0,.12); }
+    .fig figcaption { font-size: .8rem; color: #a1887f; margin-top: 6px; }
+    .fig .cap { display: block; font-size: 1rem; color: #3e2723; font-family: "Times New Roman", "PMingLiU", "新細明體", serif; }
+    .fig .zoom-hint { display: block; }
+
+    .table-wrap { overflow-x: auto; border-radius: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: .92rem; background: white; }
+    th { background: var(--salmon); color: white; padding: 9px 10px; border: 1px solid #f7b4a3; }
+    th .pref { background: rgba(255,255,255,.85); }
+    td { padding: 7px 10px; border: 1px solid #f6d8cc; text-align: center; }
+    tbody tr:nth-child(even) { background: #fff4ee; }
+    .lead-q { background: white; border-radius: 14px; padding: 14px 18px; border-left: 5px solid var(--sage); }
+
+    .st-list { display: grid; gap: 14px; }
+    .st { display: flex; gap: 16px; background: white; border-radius: 18px; padding: 16px 20px; border: 2px solid var(--sage-l); }
+    .st-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+    .st h4 { margin: 0 0 4px; color: var(--green); }
+    .st p { margin: 0; text-align: justify; }
+    .rec { background: var(--maroon); color: #fff3e8; border-radius: 22px 16px 26px 18px; padding: 18px 24px; margin: 20px 0; }
+    .rec h4 { margin: 0 0 6px; color: white; letter-spacing: 1px; }
+    .rec p { margin: 0; }
+    .rec .pref { color: #ffd9cc; border-color: rgba(255,255,255,.4); background: transparent; }
+    .limits { background: white; border-radius: 16px; padding: 18px 22px; text-align: justify; color: #5d4037; border: 2px dashed #e6c9b8; }
+
+    .bottom { text-align: center; margin: 34px 0 6px; }
+    .btn { display: inline-block; padding: 13px 38px; margin: 6px; border-radius: 30px; font-weight: bold; text-decoration: none; background: var(--maroon); color: white !important;
+            box-shadow: 0 5px 14px rgba(102,0,0,.25); transition: .2s; }
+    .btn:hover { transform: translateY(-2px); background: #800000; }
+    .btn.ghost { background: white; color: var(--maroon) !important; border: 2px solid var(--maroon); box-shadow: none; }
+    .credit { text-align: center; font-size: .75rem; color: #a1887f; margin-top: 10px; }
+    .credit a { color: #a1887f; }
+
+    .modal { display: none; position: fixed; z-index: 999; inset: 0; background: rgba(40,10,0,.88); cursor: zoom-out; align-items: center; justify-content: center; }
+    .modal img { max-width: 95%; max-height: 92vh; background: white; border-radius: 8px; }
+
+    @media (max-width: 820px) {
+        .two-col, .dim, .find-grid { grid-template-columns: 1fr; } .dim.rev .dim-fig { order: 0; }
+        .stat-grid, .stat-grid.two { grid-template-columns: 1fr; }
+        .hero { padding: 20px 20px 80px; } .hero h1 { font-size: 1.35rem; } .hero .sun { width: 60px; right: 16px; }
+        .layout { grid-template-columns: 1fr; gap: 12px; }
+        .side-nav { top: 0; z-index: 50; display: flex; overflow-x: auto; gap: 4px; padding: 8px; border-radius: 16px; }
+        .side-nav .nav-title { display: none; }
+        .side-nav a { flex: none; padding: 6px 10px; margin: 0; } .side-nav a i { display: none; }
+        .side-nav .nav-pdf { flex: none; display: flex; margin: 0; padding: 0 0 0 6px; border: 0; border-left: 2px dashed var(--salmon-l); }
+        .side-nav .nav-pdf a { white-space: nowrap; }
+        .hero .c1, .hero .c2, .hero .bd1, .hero .bd2 { display: none; }
+        .scene { height: 70px; } .scene .m-green { width: 140px; } .scene .m-salmon { width: 150px; right: 30px; }
+        .panel { padding: 22px 18px; }
+    }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<img class="bg-blob b1" src="img/deco/blob-pink.png" alt="">
+<img class="bg-blob b2" src="img/deco/blob-lilac.png" alt="">
+<div class="wrap">
+    <header class="hero">
+        <img class="sun" src="img/deco/sun.png" alt="">
+        <a class="back" href="../index.html"><i class="fas fa-arrow-left"></i> 返回科研成果</a>
+        <div class="hero-text">
+            <span class="year">2026年</span>
+            <h1>探討氣候變遷下桃園市避難弱勢居民之高溫風險評估</h1>
+            <div class="meta">范綵芳、鐘志忠、田永銘、賴勇安、陳鵬宇<br>「2026臺灣災害管理研討會」暨「115年國家科學及技術委員會自然科學及永續研究發展處防災科技學門計畫成果發表會」</div>
+        </div>
+        <div class="notice"><i class="fas fa-circle-info"></i> 本頁內容摘錄自論文原文，數據、地名與建議均照錄原文；灰色小標籤為原文頁碼。完整論述請點「查看全文」。</div>
+        <div class="scene">
+            <img class="m-green" src="img/deco/mountains-green.png" alt="">
+            <img class="m-salmon" src="img/deco/mountain-salmon.png" alt="">
+            <img class="trees" src="img/deco/trees.png" alt="">
+        </div>
+    </header>
+    <div class="layout">
+        <nav class="side-nav" id="side-nav"><div class="nav-title">目錄</div><a href="#s1" data-sec="s1"><i class="fas fa-lightbulb"></i><span><b>01</b>核心發現</span></a><a href="#s2" data-sec="s2"><i class="fas fa-compass-drafting"></i><span><b>02</b>研究範圍與方法</span></a><a href="#s3" data-sec="s3"><i class="fas fa-chart-column"></i><span><b>03</b>主要發現</span></a><a href="#s4" data-sec="s4"><i class="fas fa-table-list"></i><span><b>04</b>各行政區主導指標</span></a><a href="#s5" data-sec="s5"><i class="fas fa-seedling"></i><span><b>05</b>調適策略建議</span></a><a href="#s6" data-sec="s6"><i class="fas fa-circle-exclamation"></i><span><b>06</b>研究限制</span></a>
+            <div class="nav-pdf"><a href="../pdfs/探討氣候變遷下桃園市避難弱勢居民之高溫風險評估.pdf" target="_blank"><i class="fas fa-file-pdf"></i><span>查看全文</span></a></div></nav>
+        <main id="main">
+<section class="panel" id="s1"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>01</b>核心發現</span></span><span class=sec-sub>論文結論歸納之四項核心發現</span></div><div class="find-grid">
+<div class="find"><span class="num">01</span><p>第一，未來情境下本市極端高溫與暖夜日數將顯著增加，全市居民皆面臨更嚴峻之熱壓力<span class="pref">p.18–19</span></p></div>
+<div class="find"><span class="num">02</span><p>第二，1.5°C情境下全市約八成村里危害度達第4–5級，其中最高之第5級集中於桃園區、八德區、蘆竹區等都市與工業核心地帶<span class="pref">p.19</span></p></div>
+<div class="find"><span class="num">03</span><p>第三，暴露度分析揭示人口密集與高度建成環境區域之氣候暴露不均<span class="pref">p.19</span></p></div>
+<div class="find"><span class="num">04</span><p>第四，脆弱度分析證實調適救援資源（如救護可及性、涼適點涵蓋率）之匱乏是推高脆弱度之關鍵，偏鄉與山區地區尤為顯著<span class="pref">p.19</span></p></div>
+</div></section>
+<section class="panel" id="s2"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>02</b>研究範圍與方法</span></span></div><div class="two-col"><div class="method-list">
+<div class="method"><span class="m-ic"><i class="fas fa-scale-balanced"></i></span><div><h4>評估依據</h4><p>依據環境部《氣候變遷風險評估作業準則》<span class="pref">p.2</span></p></div></div>
+<div class="method"><span class="m-ic"><i class="fas fa-map-location-dot"></i></span><div><h4>空間單元</h4><p>以本市 529個村里為空間單元<span class="pref">p.2</span></p></div></div>
+<div class="method"><span class="m-ic"><i class="fas fa-temperature-high"></i></span><div><h4>評估情境</h4><p>本研究採基期（1995–2014年）與近期增溫1.5°C情境（2021–2040年）<span class="pref">p.3</span></p></div></div>
+<div class="method"><span class="m-ic"><i class="fas fa-users"></i></span><div><h4>影響對象</h4><p>將受體界定為設籍居民中之「避難弱勢族群」，包含絕對避難弱勢（獨居老人及獨居行動不便身心障礙者）、低收入戶及幼齡人口（0–14歲）<span class="pref">p.3</span></p></div></div>
+<div class="method"><span class="m-ic"><i class="fas fa-calculator"></i></span><div><h4>風險合成</h4><p>採幾何平均法，R = (H × E × V)^(1/3)<span class="pref">p.7</span></p></div></div>
+</div><div><figure class="fig "><img src="img/ty2026-fig1.png" alt="圖 1 本研究風險評估作業流程與架構" onclick="zoom(this)"><figcaption><span class="cap">圖 1 本研究風險評估作業流程與架構</span><span class="pref">p.3</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></div></div>
+<h3 class="sub">評估指標（表 1）<span class="pref">p.5–6</span></h3><div class="ind-grid">
+<div class="ind c-h"><div class="ind-head">危害度</div><ul><li>高溫日數（GT34）</li><li>極端高溫持續指數（HWDI）</li><li>暖夜天數（TN90p）</li></ul></div>
+<div class="ind c-e"><div class="ind-head">暴露度</div><ul><li>人口密度</li><li>住商生活使用面積比</li><li>公共設施面積比</li></ul></div>
+<div class="ind c-v"><div class="ind-head">脆弱度</div><ul><li>絕對避難弱勢比</li><li>低收入戶比</li><li>幼齡人口比</li><li>緊急救護資源可及距離</li><li>涼適點500m服務涵蓋率</li><li>綠帶面積占比</li><li>藍帶面積占比</li></ul></div>
+</div></section>
+<section class="panel" id="s3"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>03</b>主要發現</span></span></div>
+<h3 class="sub">高溫危害指標之村里中位數（基期 → 1.5°C情境）<span class="pref">p.4</span></h3><div class="stat-grid">
+<div class="stat"><div class="stat-label">日最高溫大於34°C之日數（GT34）村里中位數</div><div class="stat-flow"><div><small>基期</small><span class="v-base">19.3天</span></div><i class="fas fa-arrow-right-long"></i><div><small>1.5°C情境</small><span class="v-fut">35.4天</span></div></div></div>
+<div class="stat"><div class="stat-label">極端高溫持續指數（HWDI）村里中位數</div><div class="stat-flow"><div><small>基期</small><span class="v-base">11.8天</span></div><i class="fas fa-arrow-right-long"></i><div><small>1.5°C情境</small><span class="v-fut">25.5天</span></div></div></div>
+<div class="stat"><div class="stat-label">暖夜天數（TN90p）村里中位數</div><div class="stat-flow"><div><small>基期</small><span class="v-base">38.4天</span></div><i class="fas fa-arrow-right-long"></i><div><small>1.5°C情境</small><span class="v-fut">69.6天</span></div></div></div>
+</div><div class="stat-grid two">
+<div class="stat big"><span class="v-fut">79.8%</span><div class="stat-label">1.5°C情境下高危害度村里（達第4–5級）占全市比例<span class="pref">p.8</span></div></div>
+<div class="stat big"><span class="v-fut">527／529</span><div class="stat-label">1.5°C情境下風險等級較基期上升之村里數<span class="pref">p.13</span></div></div>
+</div>
+<div class="dim "><div class="dim-fig"><figure class="fig map"><img src="img/ty2026-fig2.png" alt="圖 2 桃園市未來健康領域高溫風險之危害度分級圖" onclick="zoom(this)"><figcaption><span class="cap">圖 2 桃園市未來健康領域高溫風險之危害度分級圖</span><span class="pref">p.9</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></div><div class="dim-text"><h3 class="dim-title"><span class="d-ic"><i class="fas fa-sun"></i></span>危害度</h3>
+<p>其中桃園區、中壢區、八德區、蘆竹區及大園區全數達第4–5級，大溪區（占89%）、平鎮區（占89%）、龜山區（占83%）與觀音區（占71%）次之；相對而言，南部之楊梅區（占10%）與龍潭區（占13%），以及山區之復興區（占0%），達第4–5級之村里較少或無。<span class="pref">p.8</span></p>
+<p>其中TN90p之增加天數最多（約31天），夜間熱壓力之增加尤為顯著。<span class="pref">p.8</span></p>
+</div></div>
+<div class="dim rev"><div class="dim-fig"><figure class="fig map"><img src="img/ty2026-fig3.png" alt="圖 3 桃園市未來健康領域高溫風險之暴露度分級圖" onclick="zoom(this)"><figcaption><span class="cap">圖 3 桃園市未來健康領域高溫風險之暴露度分級圖</span><span class="pref">p.11</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></div><div class="dim-text"><h3 class="dim-title"><span class="d-ic"><i class="fas fa-city"></i></span>暴露度</h3>
+<p>高暴露度村里（達第4–5級）高度集中於桃園區（占78%）、中壢區（占64%）、平鎮區（占50%）及八德區（占48%）等都市核心，此現象與高人口密度、高住商生活使用面積比及公共設施面積比高度相關。<span class="pref">p.9</span></p>
+</div></div>
+<div class="dim "><div class="dim-fig"><figure class="fig map"><img src="img/ty2026-fig4.png" alt="圖 4 桃園市未來健康領域高溫風險之脆弱度分級圖" onclick="zoom(this)"><figcaption><span class="cap">圖 4 桃園市未來健康領域高溫風險之脆弱度分級圖</span><span class="pref">p.12</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></div><div class="dim-text"><h3 class="dim-title"><span class="d-ic"><i class="fas fa-hand-holding-heart"></i></span>脆弱度</h3>
+<p>整體脆弱度（達第4–5級）以復興區（10里全數達第4–5級，占100%）、龍潭區（占63%）、八德區（占54%）、新屋區（占52%）及觀音區（占50%）較為顯著。<span class="pref">p.12</span></p>
+<p>特別值得注意的是，復興區等山區村里因緊急救護資源可及距離極長（部分村里至最近醫院之直線距離超過20公里），且多數村里之涼適點500公尺服務涵蓋率為零（10里中6里），導致其調適救援資源子構面得分極差，進而使其脆弱度全數達最高等級。<span class="pref">p.12</span></p>
+</div></div>
+<div class="dim rev"><div class="dim-fig"><figure class="fig map"><img src="img/ty2026-fig5.png" alt="圖 5 桃園市未來健康領域高溫風險之風險分級圖" onclick="zoom(this)"><figcaption><span class="cap">圖 5 桃園市未來健康領域高溫風險之風險分級圖</span><span class="pref">p.14</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></div><div class="dim-text"><h3 class="dim-title"><span class="d-ic"><i class="fas fa-layer-group"></i></span>綜合風險</h3>
+<p>高綜合風險村里（達第4–5級）主要位於都市核心地帶，以桃園區（占95%）、八德區（占88%）及中壢區（占87%）最為集中，平鎮區（占80%）、蘆竹區（占77%）、龜山區（占69%）次之，龍潭區、楊梅區、大溪區再次之。<span class="pref">p.13</span></p>
+<p>須特別說明者，復興區雖脆弱度全數達最高等級，惟因其危害度與暴露度偏低，經幾何平均合成後之綜合風險反居全市各行政區最低。<span class="pref">p.13</span></p>
+<p>就山區高脆弱、低暴露之特殊性而言，宜以其脆弱度分數（而非綜合風險等級）作為調適資源投入之判斷依據，此點於研究限制中另行說明。<span class="pref">p.13</span></p>
+</div></div>
+<h3 class="sub">各行政區達第4–5級（高、非常高）之村里占比（%）</h3><p class="note">數值取自論文表 2（危害度）、表 3（暴露度）、表 4（脆弱度）、表 5（綜合風險）。</p><div class="table-wrap"><table><thead><tr><th>行政區</th><th>村里數</th><th>危害度<span class="pref">p.10 表2</span></th><th>暴露度<span class="pref">p.11 表3</span></th><th>脆弱度<span class="pref">p.13 表4</span></th><th>綜合風險<span class="pref">p.14 表5</span></th></tr></thead><tbody>
+<tr><td>桃園區</td><td>85</td><td>100.0</td><td>77.6</td><td>40.0</td><td>95.3</td></tr>
+<tr><td>中壢區</td><td>91</td><td>100.0</td><td>63.7</td><td>39.6</td><td>86.8</td></tr>
+<tr><td>平鎮區</td><td>46</td><td>89.1</td><td>50.0</td><td>47.8</td><td>80.4</td></tr>
+<tr><td>八德區</td><td>52</td><td>100.0</td><td>48.1</td><td>53.8</td><td>88.5</td></tr>
+<tr><td>蘆竹區</td><td>39</td><td>100.0</td><td>33.3</td><td>25.6</td><td>76.9</td></tr>
+<tr><td>龜山區</td><td>36</td><td>83.3</td><td>16.7</td><td>5.6</td><td>69.4</td></tr>
+<tr><td>大溪區</td><td>28</td><td>89.3</td><td>10.7</td><td>39.3</td><td>50.0</td></tr>
+<tr><td>楊梅區</td><td>41</td><td>9.8</td><td>24.4</td><td>24.4</td><td>53.7</td></tr>
+<tr><td>龍潭區</td><td>32</td><td>12.5</td><td>21.9</td><td>62.5</td><td>59.4</td></tr>
+<tr><td>大園區</td><td>22</td><td>100.0</td><td>0.0</td><td>18.2</td><td>22.7</td></tr>
+<tr><td>觀音區</td><td>24</td><td>70.8</td><td>0.0</td><td>50.0</td><td>16.7</td></tr>
+<tr><td>新屋區</td><td>23</td><td>52.2</td><td>0.0</td><td>52.2</td><td>4.3</td></tr>
+<tr><td>復興區</td><td>10</td><td>0.0</td><td>0.0</td><td>100.0</td><td>0.0</td></tr>
+</tbody></table></div></section>
+<section class="panel" id="s4"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>04</b>各行政區綜合風險主導指標</span></span></div><p class="lead-q">為提供更具操作性之政策指引，本研究進一步彙整各行政區於各構面之主導指標，如表 6所示，可協助各局處定位調適資源之投入方向。例如，桃園區與中壢區之風險皆由高暴露度與高危害度共同驅動，應優先強化都市降溫與熱島緩解；復興區則由社會脆弱人口與調適救援資源匱乏主導，應側重社會福利與關懷訪視網絡之建置及緊急救護量能之強化；觀音區、新屋區等沿海村里則以調適救援資源匱乏為主要脆弱來源。<span class="pref">p.13</span></p><div class="table-wrap"><table><thead><tr><th>行政區</th><th>風險主導構面</th><th>危害度主導指標</th><th>暴露度主導指標</th><th>脆弱度主導指標</th><th>高風險村里占比（%）</th></tr></thead><tbody>
+<tr><td>桃園區</td><td>暴露度、危害度</td><td>高溫日數</td><td>人口密度</td><td>綠帶不足</td><td>95.3</td></tr>
+<tr><td>中壢區</td><td>暴露度、危害度</td><td>高溫日數</td><td>住商生活使用面積比</td><td>綠帶不足</td><td>86.8</td></tr>
+<tr><td>平鎮區</td><td>暴露度、脆弱度、危害度</td><td>高溫日數</td><td>公共設施面積比</td><td>絕對避難弱勢比</td><td>80.4</td></tr>
+<tr><td>八德區</td><td>脆弱度、危害度、暴露度</td><td>高溫日數</td><td>人口密度</td><td>低收入戶比</td><td>88.5</td></tr>
+<tr><td>蘆竹區</td><td>危害度</td><td>高溫日數</td><td>人口密度</td><td>幼齡人口比</td><td>76.9</td></tr>
+<tr><td>龜山區</td><td>危害度</td><td>極端高溫持續指數</td><td>住商生活使用面積比</td><td>低收入戶比</td><td>69.4</td></tr>
+<tr><td>大溪區</td><td>危害度</td><td>暖夜天數</td><td>公共設施面積比</td><td>緊急救護資源可及距離</td><td>50.0</td></tr>
+<tr><td>楊梅區</td><td>無</td><td>暖夜天數</td><td>住商生活使用面積比</td><td>涼適點涵蓋不足</td><td>53.7</td></tr>
+<tr><td>龍潭區</td><td>脆弱度</td><td>暖夜天數</td><td>公共設施面積比</td><td>涼適點涵蓋不足</td><td>59.4</td></tr>
+<tr><td>大園區</td><td>危害度</td><td>暖夜天數</td><td>公共設施面積比</td><td>涼適點涵蓋不足</td><td>22.7</td></tr>
+<tr><td>觀音區</td><td>脆弱度</td><td>暖夜天數</td><td>住商生活使用面積比</td><td>緊急救護資源可及距離</td><td>16.7</td></tr>
+<tr><td>新屋區</td><td>脆弱度</td><td>極端高溫持續指數</td><td>無</td><td>涼適點涵蓋不足</td><td>4.3</td></tr>
+<tr><td>復興區</td><td>脆弱度</td><td>暖夜天數</td><td>無</td><td>絕對避難弱勢比</td><td>0.0</td></tr>
+</tbody></table></div><p class="note">表 6 桃園市各行政區綜合風險主導指標統整表。本表用以辨識各行政區相對全市最為突出之風險因子。<span class="pref">p.15</span></p></section>
+<section class="panel" id="s5"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>05</b>調適策略建議</span></span></div><div class="st-list">
+<div class="st"><span class="st-ic"><i class="fas fa-bullhorn"></i></span><div><h4>（1）提升高溫預警與弱勢關懷之空間精準度<span class="pref">p.17</span></h4><p>尚可進一步結合村里尺度之高溫風險資訊，使橙燈、紅燈期間之關懷訪視與降溫資源投放能優先鎖定高風險村里，提升里鄰長、社會局關懷訪視員、長照據點及「酷齡行動」志工走訪之空間指引效率。<span class="pref">p.17</span></p></div></div>
+<div class="st"><span class="st-ic"><i class="fas fa-house-chimney"></i></span><div><h4>（2）強化高風險村里之在宅降溫支持，補足夜間熱風險缺口<span class="pref">p.17</span></h4><p>建議延續並強化本市高溫敏感族群降溫節能補助計畫（桃園市政府，2025e），於本研究顯示同時高危害度、高脆弱度且幼齡與高齡人口相對集中之村里加強宣導與協助申請，使冷氣汰換、隔熱與清洗等室內降溫資源優先觸及最需要之家戶；並可評估對經濟弱勢家戶於高溫期間之夜間空調使用提供適度支持，以降低其因節省電費而不敢開啟空調之風險。<span class="pref">p.17</span></p></div></div>
+<div class="st"><span class="st-ic"><i class="fas fa-umbrella-beach"></i></span><div><h4>（3）優先擴充南部與山區之日間避暑據點<span class="pref">p.18</span></h4><p>建議延續本市「桃園涼爽點」政策（桃園市政府，2024a），於上述村里優先增設日間避暑據點，並盤點里民活動中心、公共圖書館、長照據點等公有可及空間納入其中。<span class="pref">p.18</span></p></div></div>
+<div class="st"><span class="st-ic"><i class="fas fa-truck-medical"></i></span><div><h4>（4）緊急救護熱點前置部署<span class="pref">p.18</span></h4><p>針對救護可及距離最長之復興區等山區村里，建議消防局於紅燈高溫期間，將救護車或緊急救護技術員之待命熱點前置部署於高風險村里周邊或主要聯外道路節點，縮短黃金救援時間。<span class="pref">p.18</span></p></div></div>
+<div class="st"><span class="st-ic"><i class="fas fa-tree"></i></span><div><h4>（5）都市降溫之空間優先配置<span class="pref">p.18</span></h4><p>建議延續本市新闢公園綠地與綠廊串接等綠化措施（桃園市政府，2025c），優先配置於本研究顯示同時高危害度與高暴露度之都市核心村里，以緩解都市熱島並降低整體風險。<span class="pref">p.18</span></p></div></div>
+</div><div class="rec"><h4><i class="fas fa-flag"></i> 結論建議</h4><p>建議本市將本研究成果納入《桃園市高溫應對指引》之進階應用，落實空間精準化之弱勢關懷與救護部署，以建構更具韌性之國土防災治理體系。<span class="pref">p.19</span></p></div>
+<figure class="fig "><img src="img/ty2026-fig6.png" alt="圖 6 桃園市未來高溫調適策略" onclick="zoom(this)"><figcaption><span class="cap">圖 6 桃園市未來高溫調適策略</span><span class="pref">p.18</span><span class="zoom-hint"><i class="fas fa-search-plus"></i> 點圖可放大</span></figcaption></figure></section>
+<section class="panel" id="s6"><div class="sec-head"><span class="brush"><span class="brush-bg"></span><span class="brush-txt"><b>06</b>研究限制</span></span></div><div class="limits">本研究亦存在若干限制：首先，評估情境（2021–2040年）與現行部分短期施政期程存在時間尺度落差；其次，涼適點服務範圍與緊急救護可及性均以直線距離計算，未完全反映實際步行路網、地形阻隔及交通狀況，山區之實際可及性可能較估計值更差；再者，受限於資料可及性，未能納入居民個人慢性病盛行率及住宅隔熱性能等微觀指標；此外，綜合風險採幾何平均合成，對於危害度、暴露度偏低但脆弱度極高之地區（如復興區）可能低估其風險，結果詮釋時須單獨檢視三構面分數。<span class="pref">p.19</span></div></section>
+        </main>
+    </div>
+    <div class="bottom">
+        <a class="btn" href="../pdfs/探討氣候變遷下桃園市避難弱勢居民之高溫風險評估.pdf" target="_blank"><i class="fas fa-file-pdf"></i> 查看全文 PDF</a>
+        <a class="btn ghost" href="../index.html"><i class="fas fa-arrow-left"></i> 返回科研成果</a>
+    </div>
+    <div class="credit">頁面插圖素材取自 <a href="https://slidesgo.com/" target="_blank">Slidesgo</a> / <a href="https://www.freepik.com/" target="_blank">Freepik</a> 模板</div>
+</div>
+<div class="modal" id="modal" onclick="this.style.display='none'"><img id="modal-img" alt=""></div>
+<script>
+    function zoom(img) { document.getElementById('modal-img').src = img.src; document.getElementById('modal').style.display = 'flex'; }
+    // 分頁切換：一次只顯示一個區塊
+    var SECS = [...document.querySelectorAll('main .panel')];
+    var LINKS = [...document.querySelectorAll('#side-nav a[data-sec]')];
+    SECS.forEach(function (sec, i) {
+        var p = document.createElement('div'); p.className = 'pager';
+        var prev = document.createElement('button'), next = document.createElement('button');
+        if (i > 0) prev.innerHTML = '← ' + LINKS[i - 1].querySelector('span').lastChild.textContent; else prev.hidden = true;
+        if (i < SECS.length - 1) next.innerHTML = LINKS[i + 1].querySelector('span').lastChild.textContent + ' →'; else next.hidden = true;
+        prev.onclick = function () { show(SECS[i - 1].id, true); };
+        next.onclick = function () { show(SECS[i + 1].id, true); };
+        p.appendChild(prev); p.appendChild(next); sec.appendChild(p);
+    });
+    function show(id, scroll) {
+        SECS.forEach(function (s) { s.classList.toggle('show', s.id === id); });
+        LINKS.forEach(function (a) { a.classList.toggle('on', a.dataset.sec === id); });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+        if (scroll) { var top = document.querySelector('.layout').getBoundingClientRect().top + window.scrollY - 10; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
+        var on = document.querySelector('#side-nav a.on'); if (on && on.scrollIntoView && window.innerWidth <= 820) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+    LINKS.forEach(function (a) { a.onclick = function (ev) { ev.preventDefault(); show(a.dataset.sec, true); }; });
+    show((location.hash && document.getElementById(location.hash.slice(1))) ? location.hash.slice(1) : 's1', false);
+    window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (document.getElementById(h) && h[0] === 's') show(h, true); });
+</script>
+</body>
+</html>
