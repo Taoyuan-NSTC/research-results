@@ -134,6 +134,14 @@
             .card-grid { grid-template-columns: 1fr; }
             .paper-title { min-height: auto; }
         }
+            /* 今年新增：卡片左上角的 NEW 貼紙 */
+        .paper-card.has-new { position: relative; overflow: visible; }
+        .paper-card.has-new .academic-icon-box { border-radius: 16px 16px 0 0; }
+        .paper-card.has-new > :last-child { border-radius: 0 0 16px 16px; }
+        .new-badge { position: absolute; top: -14px; left: -14px; z-index: 3; transform: rotate(-18deg);
+            background: #e4572e; color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: 2px;
+            padding: 4px 14px; border-radius: 8px; border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,.18); pointer-events: none; }
     </style>
 </head>
 <body>
@@ -144,7 +152,8 @@
 
         <div class="card-grid">
             
-            <a href="papers/taoyuan-heat-2026.html" class="paper-card">
+            <a href="papers/taoyuan-heat-2026.html" class="paper-card has-new">
+                <span class="new-badge" data-until="2027-12-31" title="今年新增">NEW</span>
                 <div class="academic-icon-box">
                     <div class="icon-stack">
                         <i class="fas fa-temperature-high icon-main"></i>
@@ -243,5 +252,11 @@
         </div>
     </div>
 
+<script>
+  /* NEW 標籤：超過 data-until 日期後自動隱藏 */
+  document.querySelectorAll('.new-badge[data-until]').forEach(function (b) {
+    if (new Date() > new Date(b.dataset.until + 'T23:59:59')) { b.style.display = 'none'; b.parentNode.classList.remove('has-new'); }
+  });
+</script>
 </body>
 </html>
